@@ -1,0 +1,15 @@
+# Secrets
+.env
+
+# Each scraper's history of the stories it has seen (rebuilt on the first run)
+*.db
+
+# Generated briefs, comparison tables and CSVs
+briefs/
+
+# Python and Jupyter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.venv/
+venv/
