@@ -2,13 +2,15 @@
 
 Turn the latest news into an **AI-written competitor brief** for each of the big platforms in Mexico's delivery and mobility market.
 
-There's one notebook per company:
+There's one folder per company, with its notebook and its scraper:
 
-| 📓 Notebook | 🏢 Company | 🕷️ Scraper |
-|---|---|---|
-| `uber_brief.ipynb` | **Uber**: rides, Uber Eats | `uber_scraper.py` |
-| `rappi_brief.ipynb` | **Rappi**: delivery, Turbo, RappiCard, **plus its current promotions** (read from its public terms and conditions) | `rappi_scraper.py` |
-| `didi_brief.ipynb` | **DiDi**: rides, DiDi Food, DiDi Card | `didi_scraper.py` |
+| 📁 Folder | 🏢 Company | 📓 Notebook | 🕷️ Scraper |
+|---|---|---|---|
+| `uber/` | **Uber**: rides, Uber Eats | `uber_brief.ipynb` | `uber_scraper.py` |
+| `rappi/` | **Rappi**: delivery, Turbo, RappiCard, **plus its current promotions** (read from its public terms and conditions) | `rappi_brief.ipynb` | `rappi_scraper.py` |
+| `didi/` | **DiDi**: rides, DiDi Food, DiDi Card | `didi_brief.ipynb` | `didi_scraper.py` |
+
+`requirements.txt`, `.env.example` and your `.env` stay in the main folder, shared by all three.
 
 ---
 
@@ -22,9 +24,9 @@ Each notebook runs five steps:
 | **2. Digest** 📋 | All stories go into one numbered list (`[S1]`, `[S2]`, …) that every model can cite. |
 | **3. Write** ✍️ | The same list goes to every model you pick: **OpenAI, Claude, Gemini, DeepSeek**, or **local models** through Ollama. |
 | **4. Compare** ⚖️ | Each brief gets an automatic score: how much is cited, made-up sources, sections present, cost and time. You see what a more expensive model actually buys. |
-| **5. Save** 💾 | The briefs (Markdown, optionally JSON) and the comparison table are saved to `briefs/`. |
+| **5. Save** 💾 | The briefs (Markdown, optionally JSON) and the comparison table are saved to `briefs/`, inside the company's folder. |
 
-> 💡 **Each scraper works on its own.** It carries its own copy of the fetching, de-duplication and citation code, so you can run any one of them alone (`python rappi_scraper.py`, or the notebook next to it).
+> 💡 **Each scraper works on its own.** It carries its own copy of the fetching, de-duplication and citation code, so you can run any one of them alone (`python rappi/rappi_scraper.py`, or the notebook next to it).
 >
 > ⚠️ The catch: if you fix that shared code, **fix it in every scraper file**.
 
@@ -56,7 +58,7 @@ pip install -r requirements.txt
 ```
 
 ### 2. Add your API keys 🔑
-Copy `.env.example` to `.env`, then add keys **only for the providers you'll use**:
+In the main folder, copy `.env.example` to `.env` (the notebooks find it from their subfolders), then add keys **only for the providers you'll use**:
 
 | Provider | Key |
 |---|---|
@@ -73,7 +75,7 @@ Copy `.env.example` to `.env`, then add keys **only for the providers you'll use
    ```
 
 ### 4. Run it ▶️
-1. Open a notebook in **Jupyter** or **VS Code**.
+1. Open a notebook (e.g. `uber/uber_brief.ipynb`) in **Jupyter** or **VS Code**.
 2. Select the **`.venv`** kernel.
 3. Pick your models in **section 3**.
 4. Click **Run All**.
@@ -87,8 +89,8 @@ Copy `.env.example` to `.env`, then add keys **only for the providers you'll use
 | File | What it is |
 |---|---|
 | `.env` | Your API keys |
-| `*_intel.db` | Each scraper's memory of stories it has already seen, so `ONLY_NEW = True` briefs only on new stories. It's created on the first run. |
-| `briefs/` | Your generated briefs, comparison tables and CSVs |
+| `*/*_intel.db` | Each scraper's memory (next to its scraper) of stories it has already seen, so `ONLY_NEW = True` briefs only on new stories. It's created on the first run. |
+| `*/briefs/` | Your generated briefs, comparison tables and CSVs |
 
 ---
 
